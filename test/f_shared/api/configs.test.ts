@@ -30,6 +30,9 @@ describe('API_PATH', () => {
   it('liveMatchLineup(matchId)는 /api/matches/:matchId/lineups를 반환한다', () => {
     expect(API_PATH.liveMatchLineup(42)).toBe('/api/matches/42/lineups');
   });
+  it('matchEventsStream(matchId)는 /api/matches/:matchId/events/stream을 반환한다', () => {
+    expect(API_PATH.matchEventsStream(42)).toBe('/api/matches/42/events/stream');
+  });
 });
 
 describe('FETCH_TIMEOUT_MICROSECOND', () => {
