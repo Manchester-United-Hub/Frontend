@@ -3,6 +3,15 @@ import type { NextConfig } from 'next';
 const nextConfig: NextConfig = {
   /* config options here */
   output: process.env.NETLIFY ? undefined : 'standalone',
+  async rewrites() {
+    if (process.env.NODE_ENV !== 'development' && !process.env.NETLIFY) return [];
+    return [
+      {
+        source: '/api/:path*',
+        destination: `${process.env.API_BASE_URL}/api/:path*`,
+      },
+    ];
+  },
   experimental: {
     useCache: true,
   },
