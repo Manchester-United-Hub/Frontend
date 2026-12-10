@@ -1,7 +1,7 @@
 # 경기 실시간 중계 SSE 연결
 
 - 작성일: 2026-12-07
-- 관련 이슈: #
+- 관련 이슈: #87
 - 이전 문서: 없음
 
 ## 배경 · 목표
@@ -74,6 +74,27 @@
 | --- | --- |
 | `API_PATH.matchEventsStream` | 경로 |
 | `useMatchEventsStream` | `null`이면 연결하지 않음, 연결 주소, `open`·`connect`로 `open`, 재연결 중 `connecting`, 종료 시 `closed`, 언마운트·경기 id 변경 시 `close()` |
+
+## 로컬 확인
+
+백엔드에 CORS 설정이 없어 로컬 개발 서버(`localhost`)에서는 연결이 막힌다. 확인할 때만 `next.config.ts`에 아래 설정을 넣고, 커밋하지 않는다.
+
+```ts
+async rewrites() {
+  if (process.env.NODE_ENV !== 'development') return [];
+  return [{ source: '/api/:path*', destination: `${process.env.API_BASE_URL}/api/:path*` }];
+},
+```
+
+확인 결과 (2026-12-07):
+
+| 경기 id | 응답 |
+| --- | --- |
+| `1557510` (진행 중) | `200 text/event-stream`, `event:connect` / `data:connected` |
+| `1557450` (종료) | `204` |
+| `1` (없는 경기) | `404 MATCH_NOT_FOUND_ERROR` |
+
+- 개발 서버 프록시를 거쳐도 이벤트가 늦게 오지 않는다.
 
 ## 결정 사항
 
