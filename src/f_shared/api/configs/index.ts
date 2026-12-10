@@ -38,6 +38,9 @@ const API_PATH = {
   liveMatchLineup(matchId: number | string) {
     return `/api/matches/${matchId}/lineups`;
   },
+  matchEventsStream(matchId: number | string) {
+    return `/api/matches/${matchId}/events/stream`;
+  },
   plRank() {
     return '/api/rank/premier-league';
   },
