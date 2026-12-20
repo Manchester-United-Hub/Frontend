@@ -4,6 +4,7 @@
  */
 
 import type {
+  CommentaryEntry,
   LineupPlayer,
   LiveMatch,
   PitchTeam,
@@ -62,6 +63,50 @@ const OPPONENT_FIRST_ID = 200;
 const UNITED_LINEUP_FIXTURE = buildLineupFixture('4-3-3', UNITED_FIRST_ID);
 const OPPONENT_LINEUP_FIXTURE = buildLineupFixture('4-4-2', OPPONENT_FIRST_ID);
 
+/** 최신순. 맨유 골·교체, 상대 경고·찬스, 중립 진행을 한 건씩 담는다. */
+const COMMENTARY_FIXTURE: CommentaryEntry[] = [
+  {
+    id: 'sub-60',
+    minute: "60'",
+    side: 'united',
+    kind: 'sub',
+    text: '후보 투입.',
+    playerIds: [UNITED_FIRST_ID + BENCH_ID_OFFSET + 1, UNITED_FIRST_ID + 5],
+  },
+  {
+    id: 'goal-58',
+    minute: "58'",
+    side: 'united',
+    kind: 'goal',
+    text: '맨유가 골을 넣습니다.',
+    playerIds: [UNITED_FIRST_ID + 10, UNITED_FIRST_ID + 7],
+  },
+  {
+    id: 'half-time',
+    minute: "45+2'",
+    side: 'neutral',
+    kind: 'period',
+    text: '전반 종료.',
+    playerIds: [],
+  },
+  {
+    id: 'yellow-40',
+    minute: "40'",
+    side: 'opponent',
+    kind: 'yellowCard',
+    text: '상대 선수가 경고를 받습니다.',
+    playerIds: [OPPONENT_FIRST_ID + 3],
+  },
+  {
+    id: 'chance-12',
+    minute: "12'",
+    side: 'opponent',
+    kind: 'chance',
+    text: '상대의 슈팅이 빗나갑니다.',
+    playerIds: [OPPONENT_FIRST_ID + 6],
+  },
+];
+
 const LIVE_MATCH_FIXTURE: LiveMatch = {
   status: 'live',
   competition: '프리미어리그 · 10라운드',
@@ -74,7 +119,7 @@ const LIVE_MATCH_FIXTURE: LiveMatch = {
     united: UNITED_LINEUP_FIXTURE,
     opponent: OPPONENT_LINEUP_FIXTURE,
   },
-  commentary: [],
+  commentary: COMMENTARY_FIXTURE,
 };
 
 /** 맨유가 원정인 경기. 홈인 상대 팀이 왼쪽에 온다. */
@@ -103,6 +148,7 @@ const OPPONENT_PITCH_TEAM_FIXTURE: PitchTeam = {
 
 export {
   buildLineupFixture,
+  COMMENTARY_FIXTURE,
   LIVE_MATCH_FIXTURE,
   AWAY_UNITED_MATCH_FIXTURE,
   CLOSED_MATCH_FIXTURE,
