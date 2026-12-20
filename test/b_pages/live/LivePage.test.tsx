@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, render, screen, within } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 
 import { LivePage } from '@pages/live';
 import {
+  AWAY_UNITED_MATCH_FIXTURE,
   CLOSED_MATCH_FIXTURE,
   LIVE_MATCH_FIXTURE,
 } from '@test/fixtures/liveMatch';
@@ -17,6 +18,20 @@ describe('LivePage', () => {
     expect(
       screen.getByRole('region', { name: '스코어보드' })
     ).toBeInTheDocument();
+  });
+
+  it('경기 중이면 가로 피치에 두 팀 선발 22명을 렌더한다', () => {
+    render(<LivePage match={LIVE_MATCH_FIXTURE} />);
+    const pitch = screen.getByRole('region', { name: '라인업' });
+    expect(within(pitch).getAllByRole('listitem')).toHaveLength(22);
+  });
+
+  it('경기 중이면 팀별 후보 명단을 홈 팀부터 렌더한다', () => {
+    render(<LivePage match={AWAY_UNITED_MATCH_FIXTURE} />);
+    const benches = screen
+      .getAllByRole('heading', { level: 2 })
+      .map((heading) => heading.textContent);
+    expect(benches).toEqual(['첼시 후보', '맨유 후보']);
   });
 
   it('경기 중 화면에는 숨김 h1이 하나 있다', () => {
@@ -36,6 +51,7 @@ describe('LivePage', () => {
     const { container } = render(<LivePage match={CLOSED_MATCH_FIXTURE} />);
     expect(screen.getByText('경기중에만 오픈됩니다.')).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: '스코어보드' })).toBeNull();
+    expect(screen.queryByRole('region', { name: '라인업' })).toBeNull();
     expect(container.querySelectorAll('main')).toHaveLength(1);
   });
 });
