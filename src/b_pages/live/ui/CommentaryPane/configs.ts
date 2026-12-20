@@ -4,6 +4,7 @@ import {
   Clock,
   Crosshair,
   Goal,
+  MonitorPlay,
   RectangleVertical,
   type LucideIcon,
 } from 'lucide-react';
@@ -32,6 +33,7 @@ const COMMENTARY_KIND_META: Record<CommentaryKind, CommentaryKindMeta> = {
   sub: { title: '교체', Icon: ArrowLeftRight, iconClassName: 'text-win' },
   chance: { title: '찬스', Icon: Crosshair },
   period: { title: '진행', Icon: Clock },
+  var: { title: 'VAR', Icon: MonitorPlay },
 };
 
 const SIDE_BORDER_CLASS: Record<MatchSide, string> = {

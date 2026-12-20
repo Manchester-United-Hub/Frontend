@@ -3,7 +3,11 @@ import { cleanup, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 
 import { LiveScoreboard } from '@pages/live/ui/LiveScoreboard';
-import { LIVE_MATCH_FIXTURE } from '@test/fixtures/liveMatch';
+import {
+  FINISHED_MATCH_FIXTURE,
+  LIVE_MATCH_FIXTURE,
+  UPCOMING_MATCH_FIXTURE,
+} from '@test/fixtures/liveMatch';
 
 afterEach(cleanup);
 
@@ -59,5 +63,16 @@ describe('LiveScoreboard', () => {
   it('MU 워터마크는 접근성 트리에서 제외된다', () => {
     render(<LiveScoreboard match={LIVE_MATCH_FIXTURE} />);
     expect(screen.getByText('MU')).toHaveAttribute('aria-hidden', 'true');
+  });
+
+  it('경기 전이면 예정 배지, 종료면 종료 배지를 보여준다', () => {
+    const { rerender } = render(
+      <LiveScoreboard match={UPCOMING_MATCH_FIXTURE} />
+    );
+    expect(screen.getByText('예정')).toBeInTheDocument();
+    expect(screen.queryByText('LIVE')).toBeNull();
+
+    rerender(<LiveScoreboard match={FINISHED_MATCH_FIXTURE} />);
+    expect(screen.getByText('종료')).toBeInTheDocument();
   });
 });
