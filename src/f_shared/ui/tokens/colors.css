@@ -27,6 +27,14 @@
   --win: #1f8a5b;
   --draw: #b88207;
   --loss: #71717a;
+
+  /* Live pitch */
+  --pitch: #2f7d49;
+  --pitch-stripe: #2b7444;
+  --pitch-line: rgb(255 255 255 / 0.55);
+  --pitch-border: #103820;
+  --pitch-gk: #f4c430;
+  --card-yellow: #f2b705;
   --footer-bg: #131316;
   --surface-hero: #0b0b0d;
 }
