@@ -56,12 +56,20 @@ type CommentaryKind =
   | 'chance'
   | 'period';
 
+type CommentaryFilter = 'all' | MatchSide;
+
 interface CommentaryEntry {
   id: string;
   minute: string;
   side: MatchSide | 'neutral';
   kind: CommentaryKind;
   text: string;
+  playerIds: number[];
+}
+
+interface TimelineMarker {
+  id: string;
+  percent: number;
 }
 
 interface LiveMatch {
@@ -89,6 +97,8 @@ export type {
   PitchPosition,
   PitchTeam,
   CommentaryKind,
+  CommentaryFilter,
   CommentaryEntry,
+  TimelineMarker,
   LiveMatch,
 };
