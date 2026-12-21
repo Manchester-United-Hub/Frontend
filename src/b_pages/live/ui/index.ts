@@ -4,3 +4,8 @@ export * from './CommentaryPane';
 export * from './LiveBoard';
 export * from './LiveScoreboard';
 export * from './PitchBoard';
+export * from './LineupNotice';
+export * from './LiveMatchView';
+export * from './LiveConnectionNotice';
+export * from './LiveLoadingView';
+export * from './LiveErrorView';

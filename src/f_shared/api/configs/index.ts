@@ -38,6 +38,9 @@ const API_PATH = {
   liveMatchLineup(matchId: number | string) {
     return `/api/matches/${matchId}/lineups`;
   },
+  liveMatchStream() {
+    return '/api/matches/live/events/stream';
+  },
   matchEventsStream(matchId: number | string) {
     return `/api/matches/${matchId}/events/stream`;
   },
@@ -67,6 +70,9 @@ const BFF_PATH = {
   },
   pastMatchLineup(matchId: number | string) {
     return `/bff/v1/match/${matchId}/detail`;
+  },
+  liveMatchStream() {
+    return '/bff/v1/match/live/stream';
   },
   newsList() {
     return '/bff/v1/news';
