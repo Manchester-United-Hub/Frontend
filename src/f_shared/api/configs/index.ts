@@ -71,9 +71,6 @@ const BFF_PATH = {
   pastMatchLineup(matchId: number | string) {
     return `/bff/v1/match/${matchId}/detail`;
   },
-  liveMatchStream() {
-    return '/bff/v1/match/live/stream';
-  },
   newsList() {
     return '/bff/v1/news';
   },
