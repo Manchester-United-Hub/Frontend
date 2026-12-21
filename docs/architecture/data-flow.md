@@ -62,19 +62,6 @@ const fetchNewsListViaBff = async (query: NewsQuery): Promise<NewsListDTO> => {
 
 - 서버 프리페치용 `queryFn`(`*ServerQueries`)도 같은 방식으로 `ServerApiResult`를 언랩한다. → [query](../convention/query.md)
 
-## SSE (서버 푸시)
-
-브라우저의 `EventSource`도 백엔드를 직접 호출하지 않고 BFF를 거친다.
-
-```
-[브라우저 EventSource] ──▶ [BFF: app/bff/v1/.../stream] ──serverFetcher──▶ [Spring Boot SSE]
-```
-
-- BFF Route Handler는 업스트림 본문 스트림을 **파싱 없이 그대로** 전달한다. 응답에 `text/event-stream`, `Cache-Control: no-cache, no-transform`, `X-Accel-Buffering: no`를 붙이고 `dynamic = 'force-dynamic'`으로 둔다.
-- 업스트림이 `204`(연결할 대상 없음)면 본문 없이 `204`를 돌려준다. 오류 응답은 `toBffResponse`로 감싸 같은 상태코드로 돌려준다. `EventSource`는 `text/event-stream`이 아닌 응답을 실패로 처리하고 연결을 닫는다.
-- 메시지 검증(zod `safeParse`)과 상태 반영은 브라우저의 훅에서 한다. 검증에 실패한 메시지는 무시하고 이전 상태를 유지한다.
-- 예: [live-sse-stream](../feature/live/2026-12-20-live-sse-stream.md)
-
 ## 검증 · 변환
 
 | 단계 | 위치 | 이름 |
