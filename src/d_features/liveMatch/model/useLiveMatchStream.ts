@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useReducer } from 'react';
 
-import { BFF_PATH } from '@shared/api';
+import { API_PATH } from '@shared/api';
 import {
   LiveStreamEventsDTOSchema,
   LiveStreamInfoDTOSchema,
@@ -25,7 +25,7 @@ const useLiveMatchStream = () => {
   );
 
   useEffect(() => {
-    const source = new EventSource(BFF_PATH.liveMatchStream());
+    const source = new EventSource(API_PATH.liveMatchStream());
 
     const handleOpen = () => dispatch({ type: 'open' });
     const handleError = () =>

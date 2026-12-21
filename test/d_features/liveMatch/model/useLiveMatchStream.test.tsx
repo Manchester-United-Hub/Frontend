@@ -51,10 +51,10 @@ afterEach(() => {
 });
 
 describe('useLiveMatchStream', () => {
-  it('BFF 스트림 경로로 연결하고 처음엔 connecting이다', () => {
+  it('백엔드 스트림 경로로 직접 연결하고 처음엔 connecting이다', () => {
     const { result } = renderHook(() => useLiveMatchStream());
 
-    expect(source().url).toBe('/bff/v1/match/live/stream');
+    expect(source().url).toBe('/api/matches/live/events/stream');
     expect(result.current).toEqual({
       connection: 'connecting',
       hasOpened: false,
