@@ -9,6 +9,7 @@
 | 이 값은... | 둘 곳 | 작성법 |
 | --- | --- | --- |
 | 서버에서 온 데이터 | TanStack Query | [rendering](rendering.md#서버-데이터-조회-방식), [query](../convention/query.md) |
+| SSE로 밀려 오는 전체 상태 (`queryFn` 없음) | 전용 훅 + `useReducer` (`d_features/[domain]/model/useXxxStream`) | [live-sse-stream](../feature/live/2026-12-20-live-sse-stream.md#훅-uselivematchstream) |
 | 한 컴포넌트 안에서만 씀 | `useState` | — |
 | 여러 컴포넌트가 함께 쓰는 UI 상태 (필터, 페이지, 뷰 전환) | 커스텀 훅 (`d_features/[domain]/model/useXxx`) | 예: `usePlayerListFilters`, `useMatchFilters` |
 | props로 3단계 이상 전달됨 | Context API (또는 적합한 상태 라이브러리를 제안) | — |
