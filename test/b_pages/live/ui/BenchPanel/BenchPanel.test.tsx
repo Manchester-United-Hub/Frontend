@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { cleanup, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 
 import type { PitchTeam } from '@pages/live/model/types';
@@ -118,5 +118,26 @@ describe('BenchPanel', () => {
     screen
       .getAllByRole('listitem')
       .forEach((item) => expect(item).not.toHaveClass('opacity-45'));
+  });
+
+  it('제목 버튼이 접힌 상태로 시작하고 누르면 펼쳐진다', () => {
+    render(<BenchPanel teamEntry={UNITED_PITCH_TEAM_FIXTURE} align="start" />);
+    const toggle = screen.getByRole('button', { name: '맨유 후보' });
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.getByRole('list')).toHaveClass('max-md:not-data-open:hidden');
+
+    fireEvent.click(toggle);
+
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('list')).toHaveAttribute('data-open');
+  });
+
+  it('데스크톱에서는 토글 버튼이 클릭되지 않고 화살표도 숨긴다', () => {
+    render(<BenchPanel teamEntry={UNITED_PITCH_TEAM_FIXTURE} align="start" />);
+
+    expect(screen.getByRole('button', { name: '맨유 후보' })).toHaveClass(
+      'md:pointer-events-none'
+    );
   });
 });
