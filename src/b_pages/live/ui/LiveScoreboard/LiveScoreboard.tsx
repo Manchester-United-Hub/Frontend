@@ -1,14 +1,10 @@
 import { Badge } from '@shared/ui';
 import { cn } from '@shared/utils';
 
-import type { LiveMatch, LiveStatus, LiveTeam } from '../../model';
+import type { LiveMatch, LiveTeam } from '../../model';
 
 const WATERMARK_TEXT = 'MU';
-const STATUS_BADGE_TEXT: Record<LiveStatus, string> = {
-  live: 'LIVE',
-  upcoming: '예정',
-  finished: '종료',
-};
+const LIVE_BADGE_TEXT = 'LIVE';
 const HOME_LABEL = 'Home';
 const AWAY_LABEL = 'Away';
 const SCORE_SEPARATOR = '–';
@@ -49,12 +45,12 @@ function TeamColumn({ team, sideLabel, align }: TeamColumnProps) {
 interface LiveScoreboardProps {
   match: Pick<
     LiveMatch,
-    'status' | 'competition' | 'venue' | 'period' | 'clock' | 'home' | 'away'
+    'competition' | 'venue' | 'period' | 'clock' | 'home' | 'away'
   >;
 }
 
 function LiveScoreboard({ match }: LiveScoreboardProps) {
-  const { status, competition, venue, period, clock, home, away } = match;
+  const { competition, venue, period, clock, home, away } = match;
 
   return (
     <section
@@ -73,7 +69,7 @@ function LiveScoreboard({ match }: LiveScoreboardProps) {
           pill
           className="bg-white/20 tracking-[0.08em]"
         >
-          {STATUS_BADGE_TEXT[status]}
+          {LIVE_BADGE_TEXT}
         </Badge>
         <span>{competition}</span>
         <span aria-hidden="true">·</span>

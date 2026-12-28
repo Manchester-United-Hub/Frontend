@@ -1,31 +1,28 @@
-'use client';
+import { Shell } from '@shared/ui';
 
-import { useMemo } from 'react';
+import type { LiveMatch } from './model';
+import { ClosedView, LiveBoard, LiveScoreboard } from './ui';
 
-import { useLiveMatchStream } from '@features/liveMatch';
+const PAGE_HEADING = '라이브 경기';
 
-import { toLiveMatch } from './model';
-import {
-  ClosedView,
-  LiveErrorView,
-  LiveLoadingView,
-  LiveMatchView,
-} from './ui';
-
-function LivePage() {
-  const { connection, hasOpened, data } = useLiveMatchStream();
-  const match = useMemo(() => (data ? toLiveMatch(data) : null), [data]);
-
-  if (match) {
-    return <LiveMatchView match={match} connection={connection} />;
-  }
-  if (connection === 'closed' && !hasOpened) {
-    return <ClosedView />;
-  }
-  if (connection === 'reconnecting' || connection === 'closed') {
-    return <LiveErrorView />;
-  }
-  return <LiveLoadingView />;
+interface LivePageProps {
+  match: LiveMatch;
 }
 
-export { LivePage };
+function LivePage({ match }: LivePageProps) {
+  if (match.status === 'closed') {
+    return <ClosedView />;
+  }
+
+  return (
+    <main>
+      <Shell className="py-10 max-[620px]:py-6">
+        <h1 className="sr-only">{PAGE_HEADING}</h1>
+        <LiveScoreboard match={match} />
+        <LiveBoard match={match} />
+      </Shell>
+    </main>
+  );
+}
+
+export { LivePage, type LivePageProps };

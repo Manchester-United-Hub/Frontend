@@ -115,7 +115,6 @@ const LIVE_MATCH_FIXTURE: LiveMatch = {
   clock: "72'",
   home: { name: '맨유', code: 'MUN', score: 3, isUnited: true },
   away: { name: '첼시', code: 'CHE', score: 0, isUnited: false },
-  hasLineups: true,
   lineups: {
     united: UNITED_LINEUP_FIXTURE,
     opponent: OPPONENT_LINEUP_FIXTURE,
@@ -130,18 +129,9 @@ const AWAY_UNITED_MATCH_FIXTURE: LiveMatch = {
   away: { name: '맨유', code: 'MUN', score: 3, isUnited: true },
 };
 
-const UPCOMING_MATCH_FIXTURE: LiveMatch = {
+const CLOSED_MATCH_FIXTURE: LiveMatch = {
   ...LIVE_MATCH_FIXTURE,
-  status: 'upcoming',
-  period: '경기 전',
-  hasLineups: false,
-  commentary: [],
-};
-
-const FINISHED_MATCH_FIXTURE: LiveMatch = {
-  ...LIVE_MATCH_FIXTURE,
-  status: 'finished',
-  period: '경기 종료',
+  status: 'closed',
 };
 
 const UNITED_PITCH_TEAM_FIXTURE: PitchTeam = {
@@ -161,8 +151,7 @@ export {
   COMMENTARY_FIXTURE,
   LIVE_MATCH_FIXTURE,
   AWAY_UNITED_MATCH_FIXTURE,
-  UPCOMING_MATCH_FIXTURE,
-  FINISHED_MATCH_FIXTURE,
+  CLOSED_MATCH_FIXTURE,
   UNITED_LINEUP_FIXTURE,
   OPPONENT_LINEUP_FIXTURE,
   UNITED_PITCH_TEAM_FIXTURE,
