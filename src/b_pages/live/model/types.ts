@@ -1,5 +1,5 @@
 type MatchSide = 'united' | 'opponent';
-type LiveStatus = 'live' | 'upcoming' | 'finished';
+type LiveStatus = 'live' | 'closed';
 
 interface LiveTeam {
   name: string;
@@ -54,8 +54,7 @@ type CommentaryKind =
   | 'redCard'
   | 'sub'
   | 'chance'
-  | 'period'
-  | 'var';
+  | 'period';
 
 type CommentaryFilter = 'all' | MatchSide;
 
@@ -81,7 +80,6 @@ interface LiveMatch {
   clock: string;
   home: LiveTeam;
   away: LiveTeam;
-  hasLineups: boolean;
   lineups: Record<MatchSide, TeamLineup>;
   commentary: CommentaryEntry[];
 }

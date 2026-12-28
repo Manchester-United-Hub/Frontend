@@ -1,4 +1,5 @@
 export * from './types';
+export * from './mockData';
 export * from './toPitchPositions';
 export * from './selectPitchTeams';
 export * from './selectBenchPlayers';
@@ -6,8 +7,3 @@ export * from './selectHighlightState';
 export * from './selectCommentary';
 export * from './toTimelinePercent';
 export * from './spreadTimelineMarkers';
-export * from './toLiveStatusMeta';
-export * from './toMinuteLabel';
-export * from './toTeamLineup';
-export * from './toCommentaryEntries';
-export * from './toLiveMatch';

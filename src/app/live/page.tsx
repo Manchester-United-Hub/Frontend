@@ -1,5 +1,5 @@
-import { LivePage } from '@pages/live';
+import { LivePage, liveMatchMock } from '@pages/live';
 
 export default function Live() {
-  return <LivePage />;
+  return <LivePage match={liveMatchMock} />;
 }
