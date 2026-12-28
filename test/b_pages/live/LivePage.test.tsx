@@ -26,12 +26,18 @@ describe('LivePage', () => {
     expect(within(pitch).getAllByRole('listitem')).toHaveLength(22);
   });
 
-  it('경기 중이면 팀별 후보 명단을 홈 팀부터 렌더한다', () => {
+  it('경기 중이면 팀별 후보 명단을 홈 팀부터, 그 뒤에 문자중계를 렌더한다', () => {
     render(<LivePage match={AWAY_UNITED_MATCH_FIXTURE} />);
-    const benches = screen
+    const headings = screen
       .getAllByRole('heading', { level: 2 })
       .map((heading) => heading.textContent);
-    expect(benches).toEqual(['첼시 후보', '맨유 후보']);
+    expect(headings).toEqual(['첼시 후보', '맨유 후보', '문자중계']);
+  });
+
+  it('경기 중이면 중계 항목을 눌러 선수를 강조할 수 있는 문자중계를 렌더한다', () => {
+    render(<LivePage match={LIVE_MATCH_FIXTURE} />);
+    const feed = screen.getByRole('region', { name: '문자중계' });
+    expect(within(feed).getAllByRole('button').length).toBeGreaterThan(0);
   });
 
   it('경기 중 화면에는 숨김 h1이 하나 있다', () => {
@@ -52,6 +58,7 @@ describe('LivePage', () => {
     expect(screen.getByText('경기중에만 오픈됩니다.')).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: '스코어보드' })).toBeNull();
     expect(screen.queryByRole('region', { name: '라인업' })).toBeNull();
+    expect(screen.queryByRole('region', { name: '문자중계' })).toBeNull();
     expect(container.querySelectorAll('main')).toHaveLength(1);
   });
 });

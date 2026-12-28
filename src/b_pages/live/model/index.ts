@@ -4,3 +4,6 @@ export * from './toPitchPositions';
 export * from './selectPitchTeams';
 export * from './selectBenchPlayers';
 export * from './selectHighlightState';
+export * from './selectCommentary';
+export * from './toTimelinePercent';
+export * from './spreadTimelineMarkers';
