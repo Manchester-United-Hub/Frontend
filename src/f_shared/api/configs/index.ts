@@ -38,6 +38,9 @@ const API_PATH = {
   liveMatchLineup(matchId: number | string) {
     return `/api/matches/${matchId}/lineups`;
   },
+  liveMatchStream() {
+    return '/api/matches/live/events/stream';
+  },
   matchEventsStream(matchId: number | string) {
     return `/api/matches/${matchId}/events/stream`;
   },

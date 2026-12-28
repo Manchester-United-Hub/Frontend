@@ -1,64 +1,101 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, screen, within } from '@testing-library/react';
 import '@testing-library/jest-dom/vitest';
 
 import { LivePage } from '@pages/live';
+import { useLiveMatchStream } from '@features/liveMatch';
 import {
-  AWAY_UNITED_MATCH_FIXTURE,
-  CLOSED_MATCH_FIXTURE,
-  LIVE_MATCH_FIXTURE,
-} from '@test/fixtures/liveMatch';
+  STREAM_EVENTS_FIXTURE,
+  STREAM_INFO_FIXTURE,
+  STREAM_LINEUP_FIXTURE,
+} from '@test/fixtures/liveStream';
 
+vi.mock('@features/liveMatch', () => ({
+  useLiveMatchStream: vi.fn(),
+}));
+
+const STREAM_DATA = {
+  info: STREAM_INFO_FIXTURE,
+  events: STREAM_EVENTS_FIXTURE,
+  lineup: STREAM_LINEUP_FIXTURE,
+};
+
+const mockStream = (
+  value: Partial<ReturnType<typeof useLiveMatchStream>>
+) =>
+  vi.mocked(useLiveMatchStream).mockReturnValue({
+    connection: 'connecting',
+    hasOpened: false,
+    data: null,
+    ...value,
+  });
+
+beforeEach(() => vi.clearAllMocks());
 afterEach(cleanup);
 
 describe('LivePage', () => {
-  it('경기 중이면 <main> 안에 스코어보드를 렌더한다', () => {
-    const { container } = render(<LivePage match={LIVE_MATCH_FIXTURE} />);
-    expect(container.querySelector('main')).not.toBeNull();
+  it('데이터가 아직 없고 연결 중이면 로딩 화면을 보여준다', () => {
+    mockStream({});
+    render(<LivePage />);
+    expect(screen.getByRole('main')).toHaveAttribute('aria-busy', 'true');
+  });
+
+  it('한 번도 열리지 못한 채 닫히면(204) 경기 없음 안내를 보여준다', () => {
+    mockStream({ connection: 'closed', hasOpened: false });
+    render(<LivePage />);
+    expect(screen.getByText('경기중에만 오픈됩니다.')).toBeInTheDocument();
+  });
+
+  it('데이터 없이 재연결만 반복되면 오류 화면과 새로고침 버튼을 보여준다', () => {
+    mockStream({ connection: 'reconnecting' });
+    render(<LivePage />);
+    expect(
+      screen.getByText('실시간 중계에 연결하지 못했습니다.')
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: '새로고침' })).toBeInTheDocument();
+  });
+
+  it('열린 뒤 닫히고 데이터도 없으면 오류 화면을 보여준다', () => {
+    mockStream({ connection: 'closed', hasOpened: true });
+    render(<LivePage />);
+    expect(
+      screen.getByText('실시간 중계에 연결하지 못했습니다.')
+    ).toBeInTheDocument();
+  });
+
+  it('데이터가 있으면 변환한 경기 화면을 보여준다', () => {
+    mockStream({ connection: 'open', hasOpened: true, data: STREAM_DATA });
+    render(<LivePage />);
+    const scoreboard = screen.getByRole('region', { name: '스코어보드' });
+    expect(within(scoreboard).getByText('Manchester United')).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: '라인업' })).toBeInTheDocument();
+  });
+
+  it('데이터가 있는 채로 재연결 중이면 화면을 유지하고 안내 띠를 띄운다', () => {
+    mockStream({
+      connection: 'reconnecting',
+      hasOpened: true,
+      data: STREAM_DATA,
+    });
+    render(<LivePage />);
+    expect(screen.getByRole('status')).toHaveTextContent('다시 연결하는 중');
     expect(
       screen.getByRole('region', { name: '스코어보드' })
     ).toBeInTheDocument();
   });
 
-  it('경기 중이면 가로 피치에 두 팀 선발 22명을 렌더한다', () => {
-    render(<LivePage match={LIVE_MATCH_FIXTURE} />);
-    const pitch = screen.getByRole('region', { name: '라인업' });
-    expect(within(pitch).getAllByRole('listitem')).toHaveLength(22);
-  });
-
-  it('경기 중이면 팀별 후보 명단을 홈 팀부터, 그 뒤에 문자중계를 렌더한다', () => {
-    render(<LivePage match={AWAY_UNITED_MATCH_FIXTURE} />);
-    const headings = screen
-      .getAllByRole('heading', { level: 2 })
-      .map((heading) => heading.textContent);
-    expect(headings).toEqual(['첼시 후보', '맨유 후보', '문자중계']);
-  });
-
-  it('경기 중이면 중계 항목을 눌러 선수를 강조할 수 있는 문자중계를 렌더한다', () => {
-    render(<LivePage match={LIVE_MATCH_FIXTURE} />);
-    const feed = screen.getByRole('region', { name: '문자중계' });
-    expect(within(feed).getAllByRole('button').length).toBeGreaterThan(0);
-  });
-
-  it('경기 중 화면에는 숨김 h1이 하나 있다', () => {
-    render(<LivePage match={LIVE_MATCH_FIXTURE} />);
-    const headings = screen.getAllByRole('heading', { level: 1 });
-    expect(headings).toHaveLength(1);
-    expect(headings[0]).toHaveTextContent('라이브 경기');
-    expect(headings[0]).toHaveClass('sr-only');
-  });
-
-  it('경기 중이면 비경기 안내를 렌더하지 않는다', () => {
-    render(<LivePage match={LIVE_MATCH_FIXTURE} />);
-    expect(screen.queryByText('경기중에만 오픈됩니다.')).toBeNull();
-  });
-
-  it('비경기면 안내 화면만 렌더하고 스코어보드는 없다', () => {
-    const { container } = render(<LivePage match={CLOSED_MATCH_FIXTURE} />);
-    expect(screen.getByText('경기중에만 오픈됩니다.')).toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: '스코어보드' })).toBeNull();
-    expect(screen.queryByRole('region', { name: '라인업' })).toBeNull();
-    expect(screen.queryByRole('region', { name: '문자중계' })).toBeNull();
-    expect(container.querySelectorAll('main')).toHaveLength(1);
+  it('라인업이 없으면 피치 대신 발표 전 안내를 보여준다', () => {
+    mockStream({
+      connection: 'open',
+      hasOpened: true,
+      data: {
+        ...STREAM_DATA,
+        lineup: { ...STREAM_LINEUP_FIXTURE, lineupStatus: 'NOT_AVAILABLE' },
+      },
+    });
+    render(<LivePage />);
+    expect(
+      screen.getByText('라인업이 아직 발표되지 않았습니다.')
+    ).toBeInTheDocument();
   });
 });

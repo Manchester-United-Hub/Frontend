@@ -7,8 +7,10 @@ import { LiveBoard } from '@pages/live/ui/LiveBoard/LiveBoard';
 import {
   AWAY_UNITED_MATCH_FIXTURE,
   LIVE_MATCH_FIXTURE,
+  FINISHED_MATCH_FIXTURE,
   OPPONENT_LINEUP_FIXTURE,
   UNITED_LINEUP_FIXTURE,
+  UPCOMING_MATCH_FIXTURE,
 } from '@test/fixtures/liveMatch';
 
 afterEach(cleanup);
@@ -182,5 +184,21 @@ describe('LiveBoard', () => {
         .getAllByRole('heading', { level: 2 })
         .map((heading) => heading.textContent)
     ).toEqual(['첼시 후보', '맨유 후보', '문자중계']);
+  });
+
+  it('라인업이 없으면 피치·후보 대신 발표 전 안내를 보여주고 중계는 남긴다', () => {
+    render(<LiveBoard match={UPCOMING_MATCH_FIXTURE} />);
+
+    expect(
+      screen.getByText('라인업이 아직 발표되지 않았습니다.')
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: '맨유 후보' })).toBeNull();
+    expect(screen.getByRole('region', { name: '문자중계' })).toBeInTheDocument();
+  });
+
+  it('종료된 경기는 타임라인 진행 막대를 끝까지 채운다', () => {
+    const { container } = render(<LiveBoard match={FINISHED_MATCH_FIXTURE} />);
+
+    expect(container.querySelector('[style*="width: 100%"]')).not.toBeNull();
   });
 });
