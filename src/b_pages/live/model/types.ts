@@ -32,6 +32,21 @@ interface TeamLineup {
   substitutes: LineupPlayer[];
 }
 
+type PitchPlacement = 'left' | 'right';
+type HighlightState = 'none' | 'focused' | 'dimmed';
+
+interface PitchPosition {
+  id: number;
+  x: number;
+  y: number;
+}
+
+interface PitchTeam {
+  side: MatchSide;
+  team: LiveTeam;
+  lineup: TeamLineup;
+}
+
 type CommentaryKind =
   | 'goal'
   | 'penalty'
@@ -69,6 +84,10 @@ export type {
   PlayerMark,
   LineupPlayer,
   TeamLineup,
+  PitchPlacement,
+  HighlightState,
+  PitchPosition,
+  PitchTeam,
   CommentaryKind,
   CommentaryEntry,
   LiveMatch,
