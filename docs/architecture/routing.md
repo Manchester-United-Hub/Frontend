@@ -11,6 +11,7 @@
 | 구단 | `/club` | `clubInfo` | 목데이터 (`model/mockData.ts`) |
 | 기사 | `/news` | `news` | 실 API |
 | 하이라이트 | `/highlights` | `highlights` | 실 API |
+| 라이브 | `/live` | `live` | SSE 직접 연결 (`/api/matches/live/events/stream`) → [live-sse-direct-connect](../feature/live/2026-12-21-live-sse-direct-connect.md) |
 | 404 | — | `notFound` | — |
 | API 테스트 (개발용) | `/api-test` | `apiTest` | BFF 호출 도구 |
 

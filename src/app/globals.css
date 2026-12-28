@@ -33,6 +33,14 @@
   --color-draw: var(--draw);
   --color-loss: var(--loss);
 
+  /* Live pitch */
+  --color-pitch: var(--pitch);
+  --color-pitch-stripe: var(--pitch-stripe);
+  --color-pitch-line: var(--pitch-line);
+  --color-pitch-border: var(--pitch-border);
+  --color-pitch-gk: var(--pitch-gk);
+  --color-card-yellow: var(--card-yellow);
+
   /* Typography */
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
